@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XERAXPLOIT — Owner</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#1a1724;--bg2:#1c1926;--card:#292438;--card2:#322c44;
+    --border:#4a4363;--text:#ffffff;--muted:#9e98b3;
+    --gold:#ffd93d;--orange:#ff9f43;--pink:#ff4d8d;
+    --cyan:#4dd0e1;--green:#00d68f;--blue:#3b82f6;
+    --purple:#a78bfa;--wa:#25d366;--tt:#25f4ee;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:100px;position:relative}
+
+  /* TOPBAR */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(90deg,#1c1926,#241a1c);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:50;box-shadow:0 4px 25px rgba(255,217,61,.15)}
+  .topbar-left{display:flex;align-items:center;gap:12px}
+  .menu-btn{width:44px;height:44px;border-radius:14px;background:#201c2e;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;padding:0}
+  .menu-btn:hover{background:#2a243d;box-shadow:0 0 15px rgba(255,217,61,.4)}
+  .menu-btn svg{width:22px;height:22px;display:block}
+  .menu-btn svg line{stroke:var(--gold);stroke-width:2.6;stroke-linecap:round}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;font-style:italic}
+  .brand-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;overflow:hidden;flex-shrink:0;box-shadow:0 4px 15px rgba(255,217,61,.4)}
+  .brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand-name{letter-spacing:.3px}
+  .brand-name span{color:var(--gold)}
+  .topbar-right{display:flex;align-items:center;gap:10px}
+  .owner-chip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:50px;background:linear-gradient(135deg,rgba(255,217,61,.15),rgba(255,159,67,.1));border:1.5px solid var(--gold);cursor:pointer;transition:.25s}
+  .owner-chip:hover{transform:scale(1.03);box-shadow:0 0 20px rgba(255,217,61,.3)}
+  .owner-chip-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .owner-chip-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .owner-chip-info{display:flex;flex-direction:column;line-height:1.1}
+  .owner-chip-nick{font-size:.78rem;font-weight:900;color:var(--gold)}
+  .owner-chip-role{font-size:.58rem;font-weight:900;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+
+  .container{max-width:600px;margin:0 auto;padding:20px 18px}
+  .page{display:none;animation:fadeIn .35s ease}
+  .page.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .hero-title{font-size:1.85rem;font-weight:900;line-height:1.15;margin-bottom:18px}
+  .hero-title .italic{font-style:italic;color:var(--gold)}
+  .stats-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .stat-pill{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:24px;background:var(--card);border:1.5px solid var(--gold);font-weight:700;font-size:.82rem;color:var(--gold)}
+  .search-row{display:flex;gap:10px;margin-bottom:14px}
+  .search-box{flex:1;position:relative}
+  .search-box input{width:100%;padding:14px 16px 14px 44px;border-radius:16px;border:2px solid var(--gold);background:var(--card);color:var(--text);font-size:.9rem;outline:none;font-weight:600}
+  .search-box input::placeholder{color:var(--muted)}
+  .search-box .icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1rem}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .chip{padding:9px 16px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:.8rem;cursor:pointer;transition:.2s;white-space:nowrap}
+  .chip.active{background:var(--gold);color:#000;border-color:var(--gold)}
+  .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .section-header h2{font-size:1.15rem;font-weight:800;font-style:italic;color:var(--gold)}
+  .section-header .count{color:var(--muted);font-size:.82rem;font-weight:600}
+  .tool-card{background:var(--card);border:2px solid var(--border);border-radius:22px;padding:18px;margin-bottom:16px;transition:.3s}
+  .tool-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,217,61,.15)}
+  .tool-card-head{display:flex;align-items:flex-start;gap:14px}
+  .tool-icon-big{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;font-style:italic;flex-shrink:0;overflow:hidden;box-shadow:0 4px 20px rgba(255,217,61,.3)}
+  .tool-icon-big img{width:100%;height:100%;object-fit:cover;display:block}
+  .tool-card-info{flex:1;min-width:0}
+  .tool-card-title{font-size:1rem;font-weight:900;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}
+  .tool-card-author{color:var(--gold);font-size:.82rem;font-weight:700;margin-bottom:6px}
+  .tool-card-meta{display:flex;gap:8px;align-items:center;font-size:.75rem;color:var(--muted);font-weight:600;flex-wrap:wrap}
+  .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
+  .install-btn{padding:10px 20px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-weight:900;font-size:.8rem;border:none;cursor:pointer;text-transform:uppercase;text-decoration:none;display:inline-block;flex-shrink:0;transition:.25s}
+  .install-btn:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(255,217,61,.4)}
+
+  /* OWNER PANEL */
+  .owner-panel{background:linear-gradient(135deg,var(--card),#3a2828);border:2px solid var(--gold);border-radius:24px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(255,217,61,.1)}
+  .owner-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink))}
+  .owner-panel-title{font-size:1.2rem;font-weight:900;font-style:italic;margin-bottom:6px;display:flex;align-items:center;gap:8px;color:var(--gold)}
+  .owner-panel-sub{font-size:.78rem;color:var(--muted);margin-bottom:18px;line-height:1.5}
+  .owner-section-label{font-size:.68rem;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;margin:18px 0 10px;display:flex;align-items:center;gap:6px}
+  .owner-section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,217,61,.4),transparent)}
+
+  .role-form{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .role-form-row{display:flex;gap:8px}
+  .role-form input{flex:1;padding:13px 15px;border-radius:12px;border:1.5px solid var(--border);background:var(--card2);color:var(--text);font-size:.88rem;font-weight:700;outline:none;font-family:inherit;transition:.2s}
+  .role-form input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,217,61,.2)}
+  .role-form input::placeholder{color:#55556a;font-weight:500}
+  .role-form select{padding:13px 15px;border-radius:12px;border:1.5px solid var(--border);background:var(--card2);color:var(--text);font-size:.88rem;font-weight:700;outline:none;font-family:inherit;cursor:pointer}
+  .role-form select:focus{border-color:var(--gold)}
+  .role-form-btn{padding:13px 18px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-weight:900;font-size:.85rem;cursor:pointer;transition:.2s;white-space:nowrap}
+  .role-form-btn:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(255,217,61,.4)}
+
+  .user-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .user-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card2);border:1.5px solid var(--border);border-radius:14px;transition:.2s}
+  .user-item:hover{border-color:var(--gold)}
+  .user-item-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--gold));color:#000;font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .user-item-avatar.owner{background:linear-gradient(135deg,var(--gold),var(--orange))}
+  .user-item-avatar.admin{background:linear-gradient(135deg,var(--blue),var(--cyan))}
+  .user-item-info{flex:1;min-width:0}
+  .user-item-nick{font-weight:800;font-size:.9rem;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .user-item-role{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.3px}
+  .user-item-role.owner{color:var(--gold)}
+  .user-item-role.admin{color:var(--cyan)}
+  .user-item-role.user{color:var(--muted)}
+  .role-select{padding:8px 12px;border-radius:10px;background:var(--card);border:1.5px solid var(--border);color:var(--text);font-size:.75rem;font-weight:800;cursor:pointer;outline:none;font-family:inherit}
+  .role-select:focus{border-color:var(--gold)}
+  .remove-btn{width:32px;height:32px;border-radius:8px;background:rgba(255,92,92,.1);border:1.5px solid rgba(255,92,92,.3);color:#ff9a9a;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .remove-btn:hover{background:rgba(255,92,92,.25);color:#fff}
+  .empty-state{text-align:center;padding:24px;color:var(--muted);font-size:.82rem;border:1.5px dashed var(--border);border-radius:14px}
+
+  /* API FORM — OWNER */
+  .api-form-page{display:none;animation:fadeIn .35s ease}
+  .api-form-page.active{display:block}
+  .api-form{background:var(--card);border:2px solid var(--border);border-radius:24px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}
+  .api-form::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink))}
+  .api-form h3{font-size:1.15rem;font-weight:900;font-style:italic;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .api-form .sub{font-size:.8rem;color:var(--muted);margin-bottom:20px;line-height:1.6}
+
+  .provider-select{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+  .provider-btn{padding:14px 8px;border-radius:16px;border:2px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer;transition:.25s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+  .provider-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .provider-btn.active{border-color:var(--gold);background:rgba(255,217,61,.12);box-shadow:0 4px 15px rgba(255,217,61,.25)}
+  .provider-btn .p-icon{font-size:1.5rem;font-weight:900}
+  .provider-btn .p-name{font-size:.78rem;font-weight:900;letter-spacing:.4px}
+  .provider-btn .p-sub{font-size:.58rem;color:var(--muted);font-weight:600}
+
+  .key-input-group{margin-bottom:16px}
+  .key-input-group label{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .key-input-group label .tag{padding:3px 8px;border-radius:6px;font-size:.62rem;font-weight:800;text-transform:uppercase}
+  .tag-or{background:rgba(134,70,244,.15);color:var(--purple)}
+  .tag-oa{background:rgba(0,214,143,.15);color:var(--green)}
+  .tag-ed{background:rgba(37,211,102,.15);color:var(--wa)}
+  .key-input-wrap{position:relative}
+  .key-input-wrap input{width:100%;padding:15px 46px 15px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--card2);color:var(--text);font-size:.9rem;outline:none;font-family:'JetBrains Mono',monospace;transition:.2s}
+  .key-input-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,217,61,.15)}
+  .key-input-wrap input::placeholder{color:#55556a;font-family:'Plus Jakarta Sans',sans-serif}
+  .key-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.06);border:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+  .key-eye:hover{background:rgba(255,255,255,.12);color:var(--text)}
+  .key-hint{font-size:.72rem;color:var(--muted);margin-top:8px;line-height:1.6}
+  .key-hint a{color:var(--cyan);text-decoration:none;font-weight:700}
+  .key-hint code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold)}
+
+  .save-btn{width:100%;padding:15px 24px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-weight:900;font-size:.9rem;cursor:pointer;transition:.25s;margin-top:10px}
+  .save-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,217,61,.4)}
+  .api-status{margin-top:16px;padding:13px 16px;border-radius:12px;font-size:.8rem;font-weight:700;display:none}
+  .api-status.show{display:flex}
+  .api-status.ok{background:rgba(0,214,143,.1);border:1px solid rgba(0,214,143,.3);color:var(--green)}
+  .api-status.err{background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.3);color:#ff9a9a}
+
+  /* AI CHAT */
+  .ai-chat-page{display:none;animation:fadeIn .35s ease}
+  .ai-chat-page.active{display:block}
+  .ai-chat-header{background:linear-gradient(135deg,var(--card),#3a2828);border:2px solid var(--gold);border-radius:22px;padding:18px 20px;margin-bottom:16px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;cursor:pointer;transition:.25s}
+  .ai-chat-header:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,217,61,.2)}
+  .ai-chat-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--pink),var(--cyan))}
+  .ai-chat-avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--orange));display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;position:relative}
+  .ai-chat-avatar .p-role{position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--card);border:2px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:.7rem}
+  .ai-chat-info{flex:1;min-width:0}
+  .ai-chat-name{font-weight:900;font-size:1.05rem;font-style:italic;display:flex;align-items:center;gap:6px;color:var(--gold)}
+  .ai-chat-badge{padding:2px 8px;border-radius:6px;font-size:.6rem;font-weight:900;letter-spacing:.5px;background:var(--gold);color:#000}
+  .ai-chat-profil{font-size:.7rem;color:var(--muted);font-weight:600;margin-top:2px}
+  .ai-chat-profil strong{color:var(--gold)}
+  .ai-chat-arrow{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1rem;transition:.2s}
+  .ai-chat-header:hover .ai-chat-arrow{color:var(--gold);background:rgba(255,217,61,.15)}
+  .ai-chat-clear{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1.5px solid var(--border);color:var(--text);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .ai-messages{min-height:300px;max-height:48vh;overflow-y:auto;padding:6px 2px 10px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:85%;padding:12px 16px;border-radius:16px;font-size:.88rem;line-height:1.55;word-break:break-word;white-space:pre-wrap}
+  .msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;border-bottom-right-radius:4px;font-weight:700}
+  .msg.ai{align-self:flex-start;background:var(--card);border:1.5px solid var(--gold);color:var(--text);border-bottom-left-radius:4px}
+  .msg.ai .ai-label{font-size:.65rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block}
+  .typing-dots{display:inline-flex;gap:4px;align-items:center;height:18px}
+  .typing-dots span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:typing 1.2s ease-in-out infinite}
+  .typing-dots span:nth-child(2){animation-delay:.2s}
+  .typing-dots span:nth-child(3){animation-delay:.4s}
+  @keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+  .ai-quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .ai-quick-btn{padding:8px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.75rem;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
+  .ai-quick-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .ai-input-row{display:flex;gap:8px;position:sticky;bottom:100px;background:var(--bg);padding:8px 0;z-index:10}
+  .ai-input{flex:1;padding:14px 16px;border-radius:16px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:.9rem;outline:none}
+  .ai-input:focus{border-color:var(--gold)}
+  .ai-input::placeholder{color:var(--muted)}
+  .ai-send{width:52px;height:52px;border-radius:16px;border:none;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:900}
+  .ai-send:hover{transform:scale(1.05)}
+  .ai-send:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .3s ease}
+  .modal-overlay.show{display:flex}
+  .modal-card{width:100%;max-width:400px;background:linear-gradient(135deg,var(--card),#3a2828);border:2px solid var(--gold);border-radius:24px;padding:24px;position:relative;overflow:hidden;animation:modalIn .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 20px 60px rgba(255,217,61,.25)}
+  @keyframes modalIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+  .modal-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink))}
+  .modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);border:1.5px solid var(--border);color:var(--muted);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+  .modal-close:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+  .modal-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-size:2.2rem;font-weight:900;font-style:italic;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;position:relative;box-shadow:0 0 0 4px var(--card),0 0 0 6px var(--gold),0 8px 40px rgba(255,217,61,.6)}
+  .modal-avatar .role-logo{position:absolute;bottom:-2px;right:-2px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));border:3px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#000;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .modal-nick{font-size:1.3rem;font-weight:900;font-style:italic;margin-bottom:8px;text-align:center;color:var(--gold)}
+  .modal-role{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;font-size:.75rem;font-weight:900;letter-spacing:.6px;text-transform:uppercase;margin-bottom:18px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000}
+  .modal-info-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .modal-info-label{font-size:.75rem;color:var(--muted);font-weight:700}
+  .modal-info-value{font-size:.82rem;color:var(--text);font-weight:800}
+  .modal-info-value.pink{color:var(--pink)}
+  .modal-info-value.cyan{color:var(--cyan)}
+  .modal-info-value.yellow{color:var(--gold)}
+  .modal-desc{margin-top:14px;padding:12px 14px;background:rgba(255,217,61,.08);border:1px solid rgba(255,217,61,.25);border-radius:12px;font-size:.75rem;color:var(--gold);font-weight:700;text-align:center;line-height:1.5}
+
+  .dev-card{background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:28px 24px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+  .dev-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink))}
+  .dev-avatar-wrap{position:relative;display:inline-block;margin-bottom:16px}
+  .dev-avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;font-style:italic;overflow:hidden;position:relative;border:3px solid var(--card);box-shadow:0 0 0 3px var(--gold),0 8px 40px rgba(255,217,61,.5)}
+  .dev-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .verified-badge{position:absolute;bottom:4px;right:4px;width:32px;height:32px;border-radius:50%;background:var(--blue);border:3px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff}
+  .dev-name{font-size:1.5rem;font-weight:900;font-style:italic;margin-bottom:6px;color:var(--gold)}
+  .dev-role{color:var(--gold);font-size:.85rem;font-weight:700;margin-bottom:18px;display:inline-block;padding:4px 12px;border-radius:20px;background:rgba(255,217,61,.12);border:1px solid rgba(255,217,61,.3)}
+  .dev-desc{color:var(--muted);font-size:.85rem;line-height:1.7;margin-bottom:18px}
+
+  .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+  .sidebar-overlay.show{opacity:1;pointer-events:auto}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:290px;max-width:85vw;background:linear-gradient(180deg,#1c1926,#241a1c);border-right:2px solid var(--gold);z-index:201;transform:translateX(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:4px 0 30px rgba(255,217,61,.15)}
+  .sidebar.show{transform:translateX(0)}
+  .sidebar-head{padding:20px 20px 16px;border-bottom:1px solid rgba(255,217,61,.2);display:flex;align-items:center;justify-content:space-between}
+  .sidebar-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.1rem;font-style:italic}
+  .sidebar-brand-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;overflow:hidden}
+  .sidebar-brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .sidebar-brand span{color:var(--gold)}
+  .sidebar-close{width:36px;height:36px;border-radius:10px;background:var(--card);border:1.5px solid var(--border);color:var(--text);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .sidebar-close:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+  .sidebar-body{flex:1;overflow-y:auto;padding:14px 12px}
+  .sidebar-section-label{font-size:.68rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;padding:10px 10px 6px}
+  .sidebar-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;text-decoration:none;color:var(--text);font-size:.88rem;font-weight:700;cursor:pointer;transition:.2s;margin-bottom:4px;border:none;background:none;width:100%;text-align:left}
+  .sidebar-item:hover{background:var(--card);transform:translateX(3px)}
+  .sidebar-item.active{background:rgba(255,217,61,.15);color:var(--gold)}
+  .sidebar-item .ico{width:34px;height:34px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .sidebar-item.active .ico{background:rgba(255,217,61,.25)}
+  .sidebar-item .arrow{margin-left:auto;color:var(--muted);font-size:.85rem}
+  .sidebar-foot{padding:14px 20px;border-top:1px solid rgba(255,217,61,.2);font-size:.72rem;color:var(--muted);text-align:center}
+  .sidebar-foot strong{color:var(--gold)}
+
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#1c1926,#241a1c);border-top:2px solid var(--gold);display:flex;justify-content:space-around;align-items:center;padding:12px 20px 14px;z-index:100;box-shadow:0 -4px 25px rgba(255,217,61,.15)}
+  .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 4px;cursor:pointer;color:var(--muted);transition:all .25s;border-radius:16px;user-select:none;max-width:160px}
+  .nav-item svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:all .25s}
+  .nav-item .label{font-size:.68rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+  .nav-item.active{background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;padding:10px 16px;box-shadow:0 4px 0 #000,0 8px 16px rgba(0,0,0,.6);transform:translateY(-3px)}
+  .nav-item.active svg{stroke:#000;transform:scale(1.05)}
+  .nav-item.active .label{color:#000}
+
+  .toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-30px);background:var(--card);border:2px solid var(--gold);padding:12px 22px;border-radius:14px;font-size:.85rem;font-weight:700;z-index:999;opacity:0;pointer-events:none;transition:all .35s;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:480px){
+    .hero-title{font-size:1.5rem}
+    .tool-card-head{flex-wrap:wrap}
+    .install-btn{padding:8px 16px;font-size:.75rem}
+    .tool-icon-big{width:56px;height:56px;font-size:1.7rem}
+    .dev-avatar{width:95px;height:95px;font-size:2.2rem}
+    .bottom-nav{padding:10px 12px 12px}
+    .nav-item svg{width:24px;height:24px}
+    .nav-item.active{padding:8px 14px}
+    .nav-item .label{font-size:.62rem}
+    .owner-chip-info{display:none}
+    .provider-select{gap:6px}
+    .provider-btn{padding:12px 4px}
+    .provider-btn .p-name{font-size:.68rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" onclick="openSidebar()">
+      <svg viewBox="0 0 24 24">
+        <line x1="5" y1="7" x2="19" y2="7"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <line x1="5" y1="17" x2="19" y2="17"/>
+      </svg>
+    </button>
+    <div class="brand">
+      <div class="brand-logo" id="brandLogo">X</div>
+      <span class="brand-name">XERA<span>XPLOIT</span></span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="owner-chip" onclick="openProfileControl()">
+      <div class="owner-chip-avatar" id="ownerAvatar">X</div>
+      <div class="owner-chip-info">
+        <div class="owner-chip-nick">Owner</div>
+        <div class="owner-chip-role">👑 OWNER</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- OWNER PANEL -->
+  <div class="page active" id="page-owner">
+    <h1 class="hero-title">👑 Owner <span class="italic">Panel.</span></h1>
+    <div class="owner-panel">
+      <div class="owner-panel-title">⚙️ Kelola Role User</div>
+      <div class="owner-panel-sub">Ketik nickname user lalu pilih role — <strong style="color:var(--cyan)">Admin</strong> atau <strong style="color:var(--gold)">Owner</strong>.</div>
+      <div class="owner-section-label">➕ Angkat User</div>
+      <div class="role-form">
+        <div class="role-form-row">
+          <input id="ownerInputNick" placeholder="Nickname user..." maxlength="20" autocomplete="off">
+          <select id="ownerRoleSelect">
+            <option value="admin">Admin</option>
+            <option value="owner">Owner</option>
+          </select>
+        </div>
+        <button class="role-form-btn" onclick="assignRole()">👑 Terapkan Role</button>
+      </div>
+      <div class="owner-section-label">👥 Daftar User Terdaftar</div>
+      <div class="user-list" id="userList"></div>
+    </div>
+  </div>
+
+  <!-- EXPLORE -->
+  <div class="page" id="page-explore">
+    <h1 class="hero-title">Tools, APK & web <span class="italic">pilihan.</span></h1>
+    <div class="stats-row">
+      <div class="stat-pill"><span class="icon">📦</span> <span id="statTools">3</span> tools</div>
+    </div>
+    <div class="search-row">
+      <div class="search-box">
+        <span class="icon">🔍</span>
+        <input id="searchInput" placeholder="Cari tools..." oninput="filterTools(this.value)">
+      </div>
+    </div>
+    <div class="chips">
+      <button class="chip active" data-filter="all">Semua <span id="countAll">3</span></button>
+      <button class="chip" data-filter="apk">APK <span id="countApk">3</span></button>
+      <button class="chip" data-filter="web">WEB <span id="countWeb">0</span></button>
+    </div>
+    <div class="section-header">
+      <h2>Semua tools</h2>
+      <span class="count" id="sectionCount">3 item</span>
+    </div>
+    <div id="toolsList"></div>
+  </div>
+
+  <!-- API FORM — OWNER -->
+  <div class="api-form-page" id="page-apiform">
+    <div class="api-form">
+      <h3>🔑 Masukkan API Key</h3>
+      <div class="sub">Pilih provider API, masukkan API Key kamu, lalu klik Simpan. Setelah tersimpan, kamu langsung bisa masuk ke AI Chat.</div>
+
+      <div class="provider-select" id="providerSelect">
+        <button class="provider-btn active" data-provider="openrouter" onclick="selectProvider('openrouter')">
+          <div class="p-icon">🟣</div>
+          <div class="p-name">OpenRouter</div>
+          <div class="p-sub">GPT-4o mini</div>
+        </button>
+        <button class="provider-btn" data-provider="openai" onclick="selectProvider('openai')">
+          <div class="p-icon">🟢</div>
+          <div class="p-name">OpenAI</div>
+          <div class="p-sub">GPT-4o</div>
+        </button>
+        <button class="provider-btn" data-provider="easydown" onclick="selectProvider('easydown')">
+          <div class="p-icon">🔵</div>
+          <div class="p-name">EasyDown</div>
+          <div class="p-sub">Downloader</div>
+        </button>
+      </div>
+
+      <div class="key-input-group">
+        <label id="keyLabel">API Key OpenRouter <span class="tag tag-or" id="keyTag">OpenRouter</span></label>
+        <div class="key-input-wrap">
+          <input type="password" id="userApiKey" placeholder="Masukkan API Key OpenRouter..." autocomplete="off">
+          <button class="key-eye" onclick="toggleEye('userApiKey', this)">👁️</button>
+        </div>
+        <div class="key-hint" id="keyHint">
+          Dapatkan key di <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a> · format: <code>sk-or-v1-xxxxx</code>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveApiKey()">💾 Simpan & Masuk AI</button>
+      <div class="api-status" id="apiKeyStatus"></div>
+
+      <div style="margin-top:16px;padding:12px 14px;background:rgba(255,217,61,.08);border:1px solid rgba(255,217,61,.25);border-radius:12px;font-size:.72rem;color:var(--gold);line-height:1.6">
+        🔒 <strong>Keamanan:</strong> Key hanya disimpan di <b>browser kamu</b> (localStorage).
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CHAT -->
+  <div class="ai-chat-page" id="page-aichat">
+    <div class="ai-chat-header" onclick="openProfileControl()">
+      <div class="ai-chat-avatar" id="aiChatAvatar">
+        🤖
+        <div class="p-role" id="aiChatRoleLogo">👑</div>
+      </div>
+      <div class="ai-chat-info">
+        <div class="ai-chat-name">Xerax AI <span class="ai-chat-badge">OWNER</span></div>
+        <div class="ai-chat-profil" id="aiChatProfil">Online — <strong>OWNER</strong></div>
+      </div>
+      <div class="ai-chat-arrow">›</div>
+    </div>
+    <div class="ai-quick" id="aiQuick">
+      <button class="ai-quick-btn" onclick="quickAsk('Halo, siapa kamu?')">👋 Perkenalan</button>
+      <button class="ai-quick-btn" onclick="quickAsk('Jelaskan tentang XeraxStudio')">📱 XeraxStudio</button>
+      <button class="ai-quick-btn" onclick="quickAsk('Cara download APK di MediaFire')">⬇️ Cara download</button>
+      <button class="ai-quick-btn" onclick="quickAsk('Buatkan kode HTML sederhana')">💻 Kode HTML</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg ai">
+        <span class="ai-label">Xerax AI · Owner</span>
+        Halo Owner! 👑👋 Aku Xerax AI. Tanya apa saja ya!
+      </div>
+    </div>
+    <div class="ai-input-row">
+      <input class="ai-input" id="aiInput" placeholder="Tanya sesuatu..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="ai-send" id="aiSend" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- DEVELOPER -->
+  <div class="page" id="page-dev">
+    <div class="dev-card">
+      <div class="dev-avatar-wrap">
+        <div class="dev-avatar" id="devAvatar">X</div>
+        <div class="verified-badge">✓</div>
+      </div>
+      <div class="dev-name">Xeraxploit</div>
+      <div class="dev-role">👑 Developer & Creator</div>
+      <div class="dev-desc">Kreator di balik XeraxStudio dan tools pilihan lainnya.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL PROFIL -->
+<div class="modal-overlay" id="profileModal" onclick="if(event.target===this) closeProfileControl()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeProfileControl()">✕</button>
+    <div class="modal-avatar" id="modalAvatar">
+      X
+      <div class="role-logo" id="modalRoleLogo">👑</div>
+    </div>
+    <div class="modal-nick" id="modalNick">Owner</div>
+    <div class="modal-role" id="modalRole">OWNER</div>
+
+    <div class="modal-info-row">
+      <div class="modal-info-label">Nickname</div>
+      <div class="modal-info-value pink" id="modalNick2">Owner</div>
+    </div>
+    <div class="modal-info-row">
+      <div class="modal-info-label">Role</div>
+      <div class="modal-info-value cyan" id="modalRole2">OWNER</div>
+    </div>
+    <div class="modal-info-row">
+      <div class="modal-info-label">Status</div>
+      <div class="modal-info-value yellow" id="modalStatus">Owner</div>
+    </div>
+    <div class="modal-info-row">
+      <div class="modal-info-label">API Key</div>
+      <div class="modal-info-value" id="modalApiKey">-</div>
+    </div>
+    <div class="modal-desc" id="modalDesc">👑 Kamu adalah Owner — punya akses penuh ke semua fitur.</div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item" data-page="owner">
+    <svg viewBox="0 0 24 24">
+      <line x1="5" y1="7" x2="19" y2="7"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+      <line x1="5" y1="17" x2="19" y2="17"/>
+    </svg>
+    <span class="label">Owner Panel</span>
+  </div>
+  <div class="nav-item active" data-page="explore">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="currentColor"/>
+    </svg>
+    <span class="label">Explore</span>
+  </div>
+  <div class="nav-item" data-page="ai">
+    <svg viewBox="0 0 24 24">
+      <rect x="3" y="8" width="18" height="12" rx="3"/>
+      <circle cx="9" cy="14" r="1.5" fill="currentColor"/>
+      <circle cx="15" cy="14" r="1.5" fill="currentColor"/>
+      <path d="M12 8V4"/>
+    </svg>
+    <span class="label">AI</span>
+  </div>
+  <div class="nav-item" data-page="dev">
+    <svg viewBox="0 0 24 24">
+      <polyline points="16 18 22 12 16 6"/>
+      <polyline points="8 6 2 12 8 18"/>
+    </svg>
+    <span class="label">Developer</span>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-logo" id="sideLogo">X</div>
+      <span>XERA<span>XPLOIT</span></span>
+    </div>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sidebar-body">
+    <div class="sidebar-section-label">👑 Owner Menu</div>
+    <button class="sidebar-item active" onclick="goToPage('owner'); closeSidebar();">
+      <div class="ico">👑</div><span>Owner Panel</span><span class="arrow">→</span>
+    </button>
+    <div class="sidebar-section-label">Menu</div>
+    <button class="sidebar-item" onclick="goToPage('explore'); closeSidebar();">
+      <div class="ico">🧭</div><span>Explore</span><span class="arrow">→</span>
+    </button>
+    <button class="sidebar-item" onclick="goToPage('apiform'); closeSidebar();">
+      <div class="ico">🔑</div><span>API Key</span><span class="arrow">→</span>
+    </button>
+    <button class="sidebar-item" onclick="goToPage('aichat'); closeSidebar();">
+      <div class="ico">🤖</div><span>Xerax AI</span><span class="arrow">→</span>
+    </button>
+    <button class="sidebar-item" onclick="goToPage('dev'); closeSidebar();">
+      <div class="ico">💻</div><span>Developer</span><span class="arrow">→</span>
+    </button>
+  </div>
+  <div class="sidebar-foot">
+    <strong>XERAXPLOIT</strong> · Owner<br>© 2026
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG = {
+  avatar: "https://i.ibb.co.com/HfKq6fJk/IMG-20261219-WA0014.jpg",
+  apk: "https://i.ibb.co.com/HfKq6fJk/IMG-20261219-WA0014.jpg"
+};
+
+const USERS_KEY = 'xerax_users';
+const PROVIDER_KEY = 'xerax_api_provider';
+const API_KEY_STORE = 'xerax_api_key';
+
+const ROLES = { user: { label: 'USER' }, admin: { label: 'ADMIN' }, owner: { label: 'OWNER' } };
+
+const PROVIDERS = {
+  openrouter: {
+    name: 'OpenRouter', tag: 'OpenRouter', tagClass: 'tag-or',
+    placeholder: 'Masukkan API Key OpenRouter...',
+    hint: 'Dapatkan key di <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a> · format: <code>sk-or-v1-xxxxx</code>',
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'openai/gpt-4o-mini'
+  },
+  openai: {
+    name: 'OpenAI', tag: 'OpenAI', tagClass: 'tag-oa',
+    placeholder: 'Masukkan API Key OpenAI...',
+    hint: 'Dapatkan key di <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a> · format: <code>sk-proj-xxxxx</code>',
+    endpoint: 'https://api.openai.com/v1/chat/completions',
+    model: 'gpt-4o-mini'
+  },
+  easydown: {
+    name: 'EasyDown', tag: 'EasyDown', tagClass: 'tag-ed',
+    placeholder: 'Masukkan API Key EasyDown...',
+    hint: 'Dapatkan key di <a href="https://easydown.org" target="_blank">easydown.org</a> · format: <code>ed_live_xxxxx</code>',
+    endpoint: null,
+    model: null
+  }
+};
+
+const TOOLS = [
+  { id: 3, name: "XeraxStudio v7.0.0.0", author: "Xeraxploit", size: "APK", type: "APK", isNew: true, icon: "X", imgUrl: IMG.apk, downloadUrl: "https://www.mediafire.com/file/naqhiqj52qa5tnd/XeraxStudio-v7.0.0.0.apk/file" },
+  { id: 2, name: "XeraxStudio v6.1.0.0", author: "Xeraxploit", size: "APK", type: "APK", isNew: false, icon: "X", imgUrl: IMG.apk, downloadUrl: "https://www.mediafire.com/file/9f0qz3urc0q8tjl/XeraxStudio-v6.1.0.0.apk/file" },
+  { id: 1, name: "XeraxStudio v5.0.0.0", author: "Xeraxploit", size: "APK", type: "APK", isNew: false, icon: "X", imgUrl: IMG.apk, downloadUrl: "https://www.mediafire.com/file/tmqrlrk7cel7hkl/XeraxStudio-v5.0.0.0.apk/file" }
+];
+
+const $ = id => document.getElementById(id);
+let currentFilter = 'all';
+let chatHistory = [];
+let selectedProvider = 'openrouter';
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+  catch { return []; }
+}
+function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+function assignRole() {
+  const nick = $('ownerInputNick').value.trim();
+  const role = $('ownerRoleSelect').value;
+  if (!nick) { toast('Masukkan nickname'); return; }
+  if (nick.length < 3) { toast('Minimal 3 karakter'); return; }
+
+  let users = getUsers();
+  let user = users.find(u => u.nick.toLowerCase() === nick.toLowerCase());
+  if (!user) {
+    users.push({ nick, role, createdAt: Date.now() });
+    saveUsers(users);
+    toast(`"${nick}" → ${role.toUpperCase()}`);
+  } else {
+    user.role = role;
+    saveUsers(users);
+    toast(`"${nick}" → ${role.toUpperCase()}`);
+  }
+  $('ownerInputNick').value = '';
+  renderUserList();
+}
+
+function changeUserRole(nick, newRole) {
+  let users = getUsers();
+  const idx = users.findIndex(u => u.nick.toLowerCase() === nick.toLowerCase());
+  if (idx === -1) return;
+  users[idx].role = newRole;
+  saveUsers(users);
+  renderUserList();
+  toast(`${nick} → ${newRole.toUpperCase()}`);
+}
+
+function removeUser(nick) {
+  if (!confirm(`Hapus user "${nick}"?`)) return;
+  const users = getUsers().filter(u => u.nick.toLowerCase() !== nick.toLowerCase());
+  saveUsers(users);
+  renderUserList();
+  toast(`"${nick}" dihapus`);
+}
+
+function renderUserList() {
+  const users = getUsers();
+  const container = $('userList');
+  if (!users.length) {
+    container.innerHTML = `<div class="empty-state">Belum ada user.<br>Ketik nickname di atas untuk mengangkat user.</div>`;
+    return;
+  }
+  container.innerHTML = users.map(u => {
+    const r = ROLES[u.role] || ROLES.user;
+    return `
+      <div class="user-item">
+        <div class="user-item-avatar ${u.role}">${u.nick.charAt(0).toUpperCase()}</div>
+        <div class="user-item-info">
+          <div class="user-item-nick">${escapeHtml(u.nick)}</div>
+          <div class="user-item-role ${u.role}">${r.label}</div>
+        </div>
+        <select class="role-select" onchange="changeUserRole('${escapeHtml(u.nick)}', this.value)">
+          <option value="user" ${u.role === 'user' ? 'selected' : ''}>User</option>
+          <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+          <option value="owner" ${u.role === 'owner' ? 'selected' : ''}>Owner</option>
+        </select>
+        <button class="remove-btn" onclick="removeUser('${escapeHtml(u.nick)}')">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectProvider(provider) {
+  selectedProvider = provider;
+  document.querySelectorAll('.provider-btn').forEach(b => b.classList.toggle('active', b.dataset.provider === provider));
+  const p = PROVIDERS[provider];
+  $('keyLabel').innerHTML = `API Key ${p.name} <span class="tag ${p.tagClass}">${p.tag}</span>`;
+  $('userApiKey').placeholder = p.placeholder;
+  $('keyHint').innerHTML = p.hint;
+}
+
+function toggleEye(inputId, btn) {
+  const inp = $(inputId);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁️'; }
+}
+
+function saveApiKey() {
+  const key = $('userApiKey').value.trim();
+  if (!key) { showStatus('❌ Masukkan API Key dulu', 'err'); return; }
+  const p = PROVIDERS[selectedProvider];
+  if (selectedProvider === 'openrouter' && !key.startsWith('sk-or-')) {
+    showStatus('⚠️ Format OpenRouter key harus <code>sk-or-v1-xxxxx</code>', 'err');
+    return;
+  }
+  if (selectedProvider === 'openai' && !key.startsWith('sk-')) {
+    showStatus('⚠️ Format OpenAI key harus <code>sk-xxxxx</code>', 'err');
+    return;
+  }
+  if (selectedProvider === 'easydown' && !key.startsWith('ed_live_')) {
+    showStatus('⚠️ Format EasyDown key harus <code>ed_live_xxxxx</code>', 'err');
+    return;
+  }
+  localStorage.setItem(API_KEY_STORE, key);
+  localStorage.setItem(PROVIDER_KEY, selectedProvider);
+  showStatus(`✅ API Key ${p.name} berhasil disimpan! Mengarahkan ke AI Chat...`, 'ok');
+  toast(`API Key ${p.name} tersimpan!`);
+  setTimeout(() => { goToPage('aichat'); }, 900);
+}
+
+function showStatus(msg, type) {
+  const el = $('apiKeyStatus');
+  el.innerHTML = msg;
+  el.className = 'api-status show ' + type;
+}
+
+function openApiForm() { goToPage('apiform'); }
+
+function openSidebar() {
+  $('sidebar').classList.add('show');
+  $('sidebarOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  $('sidebar').classList.remove('show');
+  $('sidebarOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+/* PROFILE CONTROL MODAL */
+function openProfileControl() {
+  const apiKey = localStorage.getItem(API_KEY_STORE);
+  const apiKeyStatus = apiKey ? '✅ Tersimpan' : '❌ Belum diisi';
+  const apiKeyColor = apiKey ? 'var(--green)' : '#ff9a9a';
+
+  $('modalNick').textContent = 'Owner';
+  $('modalNick2').textContent = 'Owner';
+  $('modalRole').textContent = 'OWNER';
+  $('modalRole2').textContent = 'OWNER';
+  $('modalStatus').textContent = 'Owner';
+  $('modalApiKey').textContent = apiKeyStatus;
+  $('modalApiKey').style.color = apiKeyColor;
+  $('modalDesc').textContent = '👑 Kamu adalah Owner — punya akses penuh ke semua fitur.';
+
+  $('profileModal').classList.add('show');
+}
+function closeProfileControl() { $('profileModal').classList.remove('show'); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeSidebar(); closeProfileControl(); }
+});
+
+function goToPage(page) {
+  if (page === 'ai') {
+    const savedKey = localStorage.getItem(API_KEY_STORE);
+    page = savedKey ? 'aichat' : 'apiform';
+  }
+  document.querySelectorAll('.page, .ai-chat-page, .api-form-page').forEach(p => p.classList.remove('active'));
+  const target = $('page-' + page);
+  if (target) target.classList.add('active');
+
+  const navPage = (page === 'aichat' || page === 'apiform') ? 'ai' : page;
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.toggle('active', i.dataset.page === navPage));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (page === 'owner') renderUserList();
+  if (page === 'apiform') {
+    const savedKey = localStorage.getItem(API_KEY_STORE);
+    const savedProvider = localStorage.getItem(PROVIDER_KEY) || 'openrouter';
+    if (savedKey) $('userApiKey').value = savedKey;
+    selectProvider(savedProvider);
+  }
+}
+
+function render() {
+  let list = [...TOOLS];
+  if (currentFilter === 'apk') list = list.filter(t => t.type === 'APK');
+  else if (currentFilter === 'web') list = list.filter(t => t.type === 'WEB');
+  const q = $('searchInput').value.toLowerCase().trim();
+  if (q) list = list.filter(t => t.name.toLowerCase().includes(q) || t.author.toLowerCase().includes(q));
+  list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+
+  $('countAll').textContent = TOOLS.length;
+  $('countApk').textContent = TOOLS.filter(t => t.type === 'APK').length;
+  $('countWeb').textContent = TOOLS.filter(t => t.type === 'WEB').length;
+  $('statTools').textContent = TOOLS.length;
+  $('sectionCount').textContent = list.length + ' item';
+
+  const container = $('toolsList');
+  if (list.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted);font-size:.9rem">Tidak ada tools ditemukan</div>`;
+    return;
+  }
+  container.innerHTML = list.map(tool => `
+    <div class="tool-card">
+      <div class="tool-card-head">
+        <div class="tool-icon-big">
+          <img src="${tool.imgUrl}" alt="${tool.name}" onerror="this.remove();this.parentElement.textContent='X'">
+        </div>
+        <div class="tool-card-info">
+          <div class="tool-card-title">${tool.name}</div>
+          <div class="tool-card-author">${tool.author}</div>
+          <div class="tool-card-meta">
+            ${tool.isNew ? '<span style="color:var(--green);font-weight:800">Baru</span>' : ''}
+            ${tool.isNew ? '<span class="dot"></span>' : ''}
+            <span>${tool.size}</span><span class="dot"></span><span>${tool.type}</span>
+          </div>
+        </div>
+        <a class="install-btn" href="${tool.downloadUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation(); toast('Membuka ${tool.name}...')">INSTALL</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterTools() { render(); }
+
+function initImages() {
+  const targets = [$('brandLogo'), $('devAvatar'), $('sideLogo'), $('ownerAvatar')];
+  targets.forEach(el => {
+    if (!el) return;
+    const img = document.createElement('img');
+    img.src = IMG.avatar; img.alt = 'Xeraxploit';
+    img.onerror = () => { el.textContent = 'X'; };
+    img.onload = () => { el.innerHTML = ''; el.appendChild(img); };
+    el.innerHTML = ''; el.appendChild(img);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addMessage(text, who, isTyping = false) {
+  const box = $('aiMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  if (who === 'ai') {
+    if (isTyping) div.innerHTML = `<span class="ai-label">Xerax AI</span><span class="typing-dots"><span></span><span></span><span></span></span>`;
+    else div.innerHTML = `<span class="ai-label">Xerax AI · Owner</span>${escapeHtml(text)}`;
+  } else div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+async function askAI(prompt) {
+  chatHistory.push({ role: 'user', content: prompt });
+  const messages = [
+    { role: 'system', content: 'Kamu adalah Xerax AI, asisten AI ramah dan pintar di website XERAXPLOIT. Jawab singkat, jelas, membantu dalam Bahasa Indonesia.' },
+    ...chatHistory.slice(-10)
+  ];
+
+  const typingEl = addMessage('', 'ai', true);
+  $('aiSend').disabled = true;
+  $('aiInput').disabled = true;
+
+  try {
+    const provider = localStorage.getItem(PROVIDER_KEY) || 'openrouter';
+    const apiKey = localStorage.getItem(API_KEY_STORE);
+    const p = PROVIDERS[provider];
+    if (!apiKey) throw new Error('API Key belum disimpan');
+    if (!p.endpoint) throw new Error(`${p.name} belum support chat AI`);
+
+    const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` };
+    if (provider === 'openrouter') {
+      headers['HTTP-Referer'] = window.location.origin;
+      headers['X-Title'] = 'XERAXPLOIT AI';
+    }
+
+    const res = await fetch(p.endpoint, {
+      method: 'POST', headers,
+      body: JSON.stringify({ model: p.model, messages, temperature: 0.7, max_tokens: 1000 })
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`${p.name} ${res.status}: ${errText.slice(0, 200)}`);
+    }
+    const data = await res.json();
+    const reply = data.choices?.[0]?.message?.content || 'Maaf, tidak ada jawaban.';
+    typingEl.remove();
+    addMessage(reply, 'ai');
+    chatHistory.push({ role: 'assistant', content: reply });
+    toast('Dijawab!');
+  } catch (e) {
+    typingEl.remove();
+    addMessage(`⚠️ Gagal dapat jawaban.\n\nError: ${e.message}`, 'ai');
+    toast('AI error');
+  } finally {
+    $('aiSend').disabled = false;
+    $('aiInput').disabled = false;
+    $('aiInput').focus();
+  }
+}
+
+function sendMessage() {
+  const input = $('aiInput');
+  const text = input.value.trim();
+  if (!text) return;
+  addMessage(text, 'user');
+  input.value = '';
+  askAI(text);
+}
+
+function quickAsk(prompt) {
+  addMessage(prompt, 'user');
+  askAI(prompt);
+}
+
+function clearChat() {
+  chatHistory = [];
+  $('aiMessages').innerHTML = `<div class="msg ai"><span class="ai-label">Xerax AI · Owner</span>Halo Owner! 👑👋 Tanya apa saja ya!</div>`;
+  toast('Chat direset');
+}
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.filter;
+    render();
+  };
+});
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.onclick = () => goToPage(item.dataset.page);
+});
+
+initImages();
+render();
+renderUserList();
+selectProvider('openrouter');
+</script>
+</body>
+</html>
